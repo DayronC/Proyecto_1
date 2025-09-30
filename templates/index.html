@@ -1,0 +1,73 @@
+<!--
+templates/index.html
+Página principal:
+- formulario para subir CSV
+- espacio para mostrar imágenes generadas por Matplotlib
+- canvas para Chart.js (gráficos interactivos)
+-->
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CSV → Gráficos (Flask + Matplotlib + Chart.js)</title>
+
+  <!-- Estilo principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Chart.js desde CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Visualizador CSV</h1>
+      <p class="subtitle">Sube un archivo CSV y genera gráficos automáticamente (barras y líneas).</p>
+    </header>
+
+    <section class="uploader">
+      <form id="upload-form">
+        <label class="file-drop" for="file-input" id="file-drop">
+          <input type="file" id="file-input" name="file" accept=".csv" />
+          <div>
+            <strong>Arrastra o selecciona un archivo CSV</strong>
+            <p>Se generarán gráficos a partir de las columnas detectadas.</p>
+          </div>
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="btn-upload" class="btn">Subir y procesar</button>
+          <a class="btn btn-secondary" href="/sample.csv" download>Descargar CSV de ejemplo</a>
+        </div>
+
+        <div id="status" class="status"></div>
+      </form>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <h2>Gráficos generados</h2>
+
+      <div class="grid">
+        
+
+        <div class="chart-container">
+          <h3>Imagen — Barras</h3>
+          <canvas id="chartBar"></canvas>
+        </div>
+
+        <div class="chart-container">
+          <h3>Imagen — Lineas</h3>
+          <canvas id="chartLine"></canvas>
+        </div>
+      </div>
+    </section>
+      <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 - By DAYRON GONZALO CARVAJAL</p>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
